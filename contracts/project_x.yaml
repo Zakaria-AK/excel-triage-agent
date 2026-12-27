@@ -1,0 +1,10 @@
+project: project_x
+frequency: daily
+table: sales_project_x
+columns:
+  order_id:   {type: str, unique: true}
+  order_date: {type: date, format: "%Y-%m-%d"}
+  region:     {type: str, allowed: [North, South, East, West]}
+  product:    {type: str}
+  quantity:   {type: int, min: 1}
+  unit_price: {type: float, min: 0}

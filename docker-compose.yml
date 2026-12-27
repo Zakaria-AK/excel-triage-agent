@@ -1,0 +1,10 @@
+services:
+  app:
+    build: .
+    env_file: .env
+    ports:
+      - "127.0.0.1:8000:8000"  # this computer only: the app has no login
+    volumes:
+      - ./outbox:/app/outbox
+    extra_hosts:
+      - "host.docker.internal:host-gateway"  # reach a model server on this computer

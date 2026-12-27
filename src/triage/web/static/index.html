@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excel triage agent</title>
+<style>
+  body { font: 15px/1.5 system-ui, sans-serif; max-width: 760px; margin: 0 auto; padding: 24px 16px; color: #1b1f24; }
+  h1 { margin: 0; font-size: 1.5rem; } p.sub { color: #667; margin-top: 4px; }
+  .card { border: 1px solid #dde1e6; border-radius: 10px; padding: 16px; margin-top: 16px; }
+  button { font: inherit; padding: 8px 16px; border-radius: 8px; border: 1px solid #c3c9d0; background: #fff; cursor: pointer; }
+  button.primary { background: #1f6feb; border-color: #1f6feb; color: #fff; }
+  button:disabled { opacity: .5; cursor: default; }
+  .badge { display: inline-block; padding: 2px 10px; border-radius: 99px; font-weight: 600; font-size: .8rem; text-transform: uppercase; }
+  .critical { background: #ffe0de; color: #a40e26; } .warning { background: #fff1c2; color: #7d4e00; } .info { background: #ddf4ff; color: #0550ae; }
+  .scroll { overflow-x: auto; } table { border-collapse: collapse; font-size: .85rem; }
+  td, th { border: 1px solid #dde1e6; padding: 3px 8px; white-space: nowrap; text-align: left; }
+  li.bad { color: #a40e26; } [hidden] { display: none; }
+</style>
+</head>
+<body>
+<h1>Excel triage agent</h1>
+<p class="sub">Code detects the problem. The agent investigates. You approve.</p>
+<form id="form" class="card">
+  <input type="file" id="file" accept=".xlsx" required>
+  <button class="primary" id="go">Triage</button>
+</form>
+<div class="card" id="progress" hidden><ol id="steps"></ol></div>
+<div class="card" id="result" hidden></div>
+<script>
+const $ = id => document.getElementById(id);
+const LABELS = {check: "Checked against the data contract", investigate: "Agent investigated",
+  test_fix: "Fix tested on a copy", approval: "Decision recorded", report: "Report written"};
+
+// all text from the file or the model goes through textContent, never innerHTML
+function el(tag, text, cls) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  if (cls) node.className = cls;
+  return node;
+}
+
+async function follow(response) {
+  if (!response.ok) {
+    const body = await response.json().catch(() => ({}));
+    throw new Error(body.detail || response.statusText);
+  }
+  const reader = response.body.getReader(), decoder = new TextDecoder();
+  let buffer = "";
+  for (;;) {
+    const {done, value} = await reader.read();
+    if (done) break;
+    buffer += decoder.decode(value, {stream: true});
+    const lines = buffer.split("\n");
+    buffer = lines.pop();
+    for (const line of lines) handle(JSON.parse(line));
+  }
+}
+
+function handle(event) {
+  if (event.failure) throw new Error(event.failure);
+  if (event.result) return show(event.result);
+  let text = LABELS[event.step] || event.step;
+  if (event.step === "check") text += `: ${event.issues} issue(s)`;
+  if (event.step === "investigate") text += ` (attempt ${event.attempt})`;
+  if (event.step === "test_fix") text += event.error ? `: ${event.error.slice(0, 140)}` : ": passed";
+  $("steps").append(el("li", text, event.error ? "bad" : ""));
+}
+
+function show(run) {
+  const box = $("result");
+  box.replaceChildren();
+  box.hidden = false;
+  if (!run.issues) return box.append(el("strong", "The file is valid. Nothing to do."));
+  const d = run.diagnosis || {};
+  box.append(el("span", run.severity, "badge " + run.severity),
+    el("h3", d.issue || "No diagnosis"), el("p", "Likely cause: " + (d.cause || "unknown")));
+  const ops = el("ul");
+  for (const op of d.operations || [])
+    ops.append(el("li", Object.entries(op).filter(([, v]) => v !== null).map(([k, v]) => `${k}=${v}`).join(", ")));
+  box.append(el("strong", "Proposed fix"), ops, el("p", `Rows quarantined: ${run.quarantined}`));
+  if (run.preview) {
+    const table = el("table"), head = el("tr");
+    run.preview.columns.forEach(c => head.append(el("th", c)));
+    table.append(head);
+    for (const row of run.preview.rows) {
+      const tr = el("tr");
+      row.forEach(v => tr.append(el("td", v)));
+      table.append(tr);
+    }
+    const wrap = el("div", undefined, "scroll");
+    wrap.append(table);
+    box.append(el("strong", "First rows after the fix"), wrap);
+  }
+  if (run.waiting) {
+    const yes = el("button", "Approve fix", "primary"), no = el("button", "Reject");
+    const decide = async approve => {
+      yes.disabled = no.disabled = true;
+      await guard(async () => follow(await fetch(`/api/runs/${run.id}/decision`, {
+        method: "POST", headers: {"X-Triage": "1", "Content-Type": "application/json"},
+        body: JSON.stringify({approve})})));
+    };
+    yes.onclick = () => decide(true);
+    no.onclick = () => decide(false);
+    const row = el("p");
+    row.append(yes, " ", no);
+    box.append(row);
+  } else {
+    box.append(el("p", run.decision ? `Decision: ${run.decision}` : "Escalated to a human. Nothing was changed."));
+    for (const name of run.files) {
+      const link = el("a", name);
+      link.href = `/api/runs/${run.id}/files/${encodeURIComponent(name)}`;
+      const line = el("div");
+      line.append(link);
+      box.append(line);
+    }
+  }
+  box.append(el("p", `API cost: $${(run.cost_usd || 0).toFixed(5)}`, "sub"));
+}
+
+async function guard(work) {
+  try { await work(); }
+  catch (error) { $("steps").append(el("li", error.message, "bad")); }
+}
+
+$("form").onsubmit = async event => {
+  event.preventDefault();
+  $("go").disabled = true;
+  $("steps").replaceChildren();
+  $("progress").hidden = false;
+  $("result").hidden = true;
+  const body = new FormData();
+  body.append("file", $("file").files[0]);
+  await guard(async () => follow(await fetch("/api/runs", {method: "POST", headers: {"X-Triage": "1"}, body})));
+  $("go").disabled = false;
+};
+</script>
+</body>
+</html>

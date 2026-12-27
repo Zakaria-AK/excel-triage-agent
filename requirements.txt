@@ -1,0 +1,17 @@
+langgraph
+langchain
+# model provider: keep the one(s) you use
+langchain-anthropic
+# langchain-openai
+# langchain-google-genai
+# langchain-ollama
+pandas>=3.0,<4
+openpyxl
+pandera
+pyyaml
+pydantic
+python-dotenv
+pytest
+fastapi
+uvicorn
+python-multipart

@@ -1,0 +1,127 @@
+{
+  "project_x_000.xlsx": {
+    "corruption": "renamed_column",
+    "severity": "critical",
+    "fix": "rename_column"
+  },
+  "project_x_001.xlsx": {
+    "corruption": "renamed_column",
+    "severity": "critical",
+    "fix": "rename_column"
+  },
+  "project_x_002.xlsx": {
+    "corruption": "renamed_column",
+    "severity": "critical",
+    "fix": "rename_column"
+  },
+  "project_x_003.xlsx": {
+    "corruption": "renamed_column",
+    "severity": "critical",
+    "fix": "rename_column"
+  },
+  "project_x_004.xlsx": {
+    "corruption": "renamed_column",
+    "severity": "critical",
+    "fix": "rename_column"
+  },
+  "project_x_005.xlsx": {
+    "corruption": "shifted_header",
+    "severity": "critical",
+    "fix": "shift_header"
+  },
+  "project_x_006.xlsx": {
+    "corruption": "shifted_header",
+    "severity": "critical",
+    "fix": "shift_header"
+  },
+  "project_x_007.xlsx": {
+    "corruption": "shifted_header",
+    "severity": "critical",
+    "fix": "shift_header"
+  },
+  "project_x_008.xlsx": {
+    "corruption": "shifted_header",
+    "severity": "critical",
+    "fix": "shift_header"
+  },
+  "project_x_009.xlsx": {
+    "corruption": "shifted_header",
+    "severity": "critical",
+    "fix": "shift_header"
+  },
+  "project_x_010.xlsx": {
+    "corruption": "mixed_dates",
+    "severity": "warning",
+    "fix": "parse_date"
+  },
+  "project_x_011.xlsx": {
+    "corruption": "mixed_dates",
+    "severity": "warning",
+    "fix": "parse_date"
+  },
+  "project_x_012.xlsx": {
+    "corruption": "mixed_dates",
+    "severity": "warning",
+    "fix": "parse_date"
+  },
+  "project_x_013.xlsx": {
+    "corruption": "mixed_dates",
+    "severity": "warning",
+    "fix": "parse_date"
+  },
+  "project_x_014.xlsx": {
+    "corruption": "mixed_dates",
+    "severity": "warning",
+    "fix": "parse_date"
+  },
+  "project_x_015.xlsx": {
+    "corruption": "text_in_numeric",
+    "severity": "warning",
+    "fix": "quarantine_rows"
+  },
+  "project_x_016.xlsx": {
+    "corruption": "text_in_numeric",
+    "severity": "warning",
+    "fix": "quarantine_rows"
+  },
+  "project_x_017.xlsx": {
+    "corruption": "text_in_numeric",
+    "severity": "warning",
+    "fix": "quarantine_rows"
+  },
+  "project_x_018.xlsx": {
+    "corruption": "text_in_numeric",
+    "severity": "warning",
+    "fix": "quarantine_rows"
+  },
+  "project_x_019.xlsx": {
+    "corruption": "text_in_numeric",
+    "severity": "warning",
+    "fix": "quarantine_rows"
+  },
+  "project_x_020.xlsx": {
+    "corruption": "duplicate_rows",
+    "severity": "critical",
+    "fix": "quarantine_rows"
+  },
+  "project_x_021.xlsx": {
+    "corruption": "duplicate_rows",
+    "severity": "critical",
+    "fix": "quarantine_rows"
+  },
+  "project_x_022.xlsx": {
+    "corruption": "duplicate_rows",
+    "severity": "critical",
+    "fix": "quarantine_rows"
+  },
+  "project_x_023.xlsx": {
+    "corruption": "duplicate_rows",
+    "severity": "critical",
+    "fix": "quarantine_rows"
+  },
+  "project_x_024.xlsx": {
+    "corruption": "duplicate_rows",
+    "severity": "critical",
+    "fix": "quarantine_rows"
+  }
+}

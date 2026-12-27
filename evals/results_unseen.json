@@ -1,0 +1,487 @@
+[
+  {
+    "file": "project_x_000.xlsx",
+    "severity_ok": true,
+    "expected_op": true,
+    "fixed": true,
+    "values_ok": true,
+    "rows_dropped": 0,
+    "attempts": 1,
+    "operations": [
+      {
+        "op": "rename_column",
+        "column": "qty",
+        "new_name": "quantity",
+        "date_format": null,
+        "header_row": null
+      }
+    ]
+  },
+  {
+    "file": "project_x_001.xlsx",
+    "severity_ok": true,
+    "expected_op": true,
+    "fixed": true,
+    "values_ok": true,
+    "rows_dropped": 0,
+    "attempts": 1,
+    "operations": [
+      {
+        "op": "rename_column",
+        "column": "date",
+        "new_name": "order_date",
+        "date_format": null,
+        "header_row": null
+      }
+    ]
+  },
+  {
+    "file": "project_x_002.xlsx",
+    "severity_ok": true,
+    "expected_op": true,
+    "fixed": true,
+    "values_ok": true,
+    "rows_dropped": 0,
+    "attempts": 1,
+    "operations": [
+      {
+        "op": "rename_column",
+        "column": "qty",
+        "new_name": "quantity",
+        "date_format": null,
+        "header_row": null
+      }
+    ]
+  },
+  {
+    "file": "project_x_003.xlsx",
+    "severity_ok": true,
+    "expected_op": true,
+    "fixed": true,
+    "values_ok": true,
+    "rows_dropped": 0,
+    "attempts": 1,
+    "operations": [
+      {
+        "op": "rename_column",
+        "column": "qty",
+        "new_name": "quantity",
+        "date_format": null,
+        "header_row": null
+      }
+    ]
+  },
+  {
+    "file": "project_x_004.xlsx",
+    "severity_ok": true,
+    "expected_op": true,
+    "fixed": true,
+    "values_ok": true,
+    "rows_dropped": 0,
+    "attempts": 1,
+    "operations": [
+      {
+        "op": "rename_column",
+        "column": "qty",
+        "new_name": "quantity",
+        "date_format": null,
+        "header_row": null
+      }
+    ]
+  },
+  {
+    "file": "project_x_005.xlsx",
+    "severity_ok": true,
+    "expected_op": true,
+    "fixed": true,
+    "values_ok": true,
+    "rows_dropped": 0,
+    "attempts": 1,
+    "operations": [
+      {
+        "op": "shift_header",
+        "column": null,
+        "new_name": null,
+        "date_format": null,
+        "header_row": 1
+      }
+    ]
+  },
+  {
+    "file": "project_x_006.xlsx",
+    "severity_ok": true,
+    "expected_op": true,
+    "fixed": true,
+    "values_ok": true,
+    "rows_dropped": 0,
+    "attempts": 1,
+    "operations": [
+      {
+        "op": "shift_header",
+        "column": null,
+        "new_name": null,
+        "date_format": null,
+        "header_row": 2
+      }
+    ]
+  },
+  {
+    "file": "project_x_007.xlsx",
+    "severity_ok": true,
+    "expected_op": true,
+    "fixed": true,
+    "values_ok": true,
+    "rows_dropped": 0,
+    "attempts": 1,
+    "operations": [
+      {
+        "op": "shift_header",
+        "column": null,
+        "new_name": null,
+        "date_format": null,
+        "header_row": 1
+      }
+    ]
+  },
+  {
+    "file": "project_x_008.xlsx",
+    "severity_ok": true,
+    "expected_op": true,
+    "fixed": true,
+    "values_ok": true,
+    "rows_dropped": 0,
+    "attempts": 1,
+    "operations": [
+      {
+        "op": "shift_header",
+        "column": null,
+        "new_name": null,
+        "date_format": null,
+        "header_row": 1
+      }
+    ]
+  },
+  {
+    "file": "project_x_009.xlsx",
+    "severity_ok": true,
+    "expected_op": true,
+    "fixed": true,
+    "values_ok": true,
+    "rows_dropped": 0,
+    "attempts": 1,
+    "operations": [
+      {
+        "op": "shift_header",
+        "column": null,
+        "new_name": null,
+        "date_format": null,
+        "header_row": 1
+      }
+    ]
+  },
+  {
+    "file": "project_x_010.xlsx",
+    "severity_ok": true,
+    "expected_op": true,
+    "fixed": true,
+    "values_ok": true,
+    "rows_dropped": 0,
+    "attempts": 1,
+    "operations": [
+      {
+        "op": "parse_date",
+        "column": "order_date",
+        "new_name": null,
+        "date_format": "%d/%m/%Y",
+        "header_row": null
+      }
+    ]
+  },
+  {
+    "file": "project_x_011.xlsx",
+    "severity_ok": true,
+    "expected_op": true,
+    "fixed": true,
+    "values_ok": true,
+    "rows_dropped": 0,
+    "attempts": 1,
+    "operations": [
+      {
+        "op": "parse_date",
+        "column": "order_date",
+        "new_name": null,
+        "date_format": "%d/%m/%Y",
+        "header_row": null
+      }
+    ]
+  },
+  {
+    "file": "project_x_012.xlsx",
+    "severity_ok": true,
+    "expected_op": true,
+    "fixed": true,
+    "values_ok": true,
+    "rows_dropped": 0,
+    "attempts": 1,
+    "operations": [
+      {
+        "op": "parse_date",
+        "column": "order_date",
+        "new_name": null,
+        "date_format": "%d/%m/%Y",
+        "header_row": null
+      }
+    ]
+  },
+  {
+    "file": "project_x_013.xlsx",
+    "severity_ok": true,
+    "expected_op": true,
+    "fixed": true,
+    "values_ok": true,
+    "rows_dropped": 0,
+    "attempts": 1,
+    "operations": [
+      {
+        "op": "parse_date",
+        "column": "order_date",
+        "new_name": null,
+        "date_format": "%d/%m/%Y",
+        "header_row": null
+      }
+    ]
+  },
+  {
+    "file": "project_x_014.xlsx",
+    "severity_ok": true,
+    "expected_op": true,
+    "fixed": true,
+    "values_ok": true,
+    "rows_dropped": 0,
+    "attempts": 1,
+    "operations": [
+      {
+        "op": "parse_date",
+        "column": "order_date",
+        "new_name": null,
+        "date_format": "%d/%m/%Y",
+        "header_row": null
+      }
+    ]
+  },
+  {
+    "file": "project_x_015.xlsx",
+    "severity_ok": true,
+    "expected_op": true,
+    "fixed": true,
+    "values_ok": true,
+    "rows_dropped": 5,
+    "attempts": 1,
+    "operations": [
+      {
+        "op": "cast_type",
+        "column": "unit_price",
+        "new_name": null,
+        "date_format": null,
+        "header_row": null
+      },
+      {
+        "op": "quarantine_rows",
+        "column": null,
+        "new_name": null,
+        "date_format": null,
+        "header_row": null
+      }
+    ]
+  },
+  {
+    "file": "project_x_016.xlsx",
+    "severity_ok": true,
+    "expected_op": true,
+    "fixed": true,
+    "values_ok": true,
+    "rows_dropped": 2,
+    "attempts": 1,
+    "operations": [
+      {
+        "op": "cast_type",
+        "column": "quantity",
+        "new_name": null,
+        "date_format": null,
+        "header_row": null
+      },
+      {
+        "op": "quarantine_rows",
+        "column": null,
+        "new_name": null,
+        "date_format": null,
+        "header_row": null
+      }
+    ]
+  },
+  {
+    "file": "project_x_017.xlsx",
+    "severity_ok": true,
+    "expected_op": true,
+    "fixed": true,
+    "values_ok": true,
+    "rows_dropped": 5,
+    "attempts": 1,
+    "operations": [
+      {
+        "op": "quarantine_rows",
+        "column": null,
+        "new_name": null,
+        "date_format": null,
+        "header_row": null
+      }
+    ]
+  },
+  {
+    "file": "project_x_018.xlsx",
+    "severity_ok": true,
+    "expected_op": true,
+    "fixed": true,
+    "values_ok": true,
+    "rows_dropped": 2,
+    "attempts": 1,
+    "operations": [
+      {
+        "op": "cast_type",
+        "column": "quantity",
+        "new_name": null,
+        "date_format": null,
+        "header_row": null
+      },
+      {
+        "op": "cast_type",
+        "column": "unit_price",
+        "new_name": null,
+        "date_format": null,
+        "header_row": null
+      },
+      {
+        "op": "quarantine_rows",
+        "column": null,
+        "new_name": null,
+        "date_format": null,
+        "header_row": null
+      }
+    ]
+  },
+  {
+    "file": "project_x_019.xlsx",
+    "severity_ok": true,
+    "expected_op": true,
+    "fixed": true,
+    "values_ok": true,
+    "rows_dropped": 4,
+    "attempts": 1,
+    "operations": [
+      {
+        "op": "cast_type",
+        "column": "quantity",
+        "new_name": null,
+        "date_format": null,
+        "header_row": null
+      },
+      {
+        "op": "quarantine_rows",
+        "column": null,
+        "new_name": null,
+        "date_format": null,
+        "header_row": null
+      }
+    ]
+  },
+  {
+    "file": "project_x_020.xlsx",
+    "severity_ok": true,
+    "expected_op": true,
+    "fixed": true,
+    "values_ok": true,
+    "rows_dropped": 0,
+    "attempts": 1,
+    "operations": [
+      {
+        "op": "quarantine_rows",
+        "column": null,
+        "new_name": null,
+        "date_format": null,
+        "header_row": null
+      }
+    ]
+  },
+  {
+    "file": "project_x_021.xlsx",
+    "severity_ok": true,
+    "expected_op": true,
+    "fixed": true,
+    "values_ok": true,
+    "rows_dropped": 0,
+    "attempts": 1,
+    "operations": [
+      {
+        "op": "quarantine_rows",
+        "column": null,
+        "new_name": null,
+        "date_format": null,
+        "header_row": null
+      }
+    ]
+  },
+  {
+    "file": "project_x_022.xlsx",
+    "severity_ok": true,
+    "expected_op": true,
+    "fixed": true,
+    "values_ok": true,
+    "rows_dropped": 0,
+    "attempts": 1,
+    "operations": [
+      {
+        "op": "quarantine_rows",
+        "column": null,
+        "new_name": null,
+        "date_format": null,
+        "header_row": null
+      }
+    ]
+  },
+  {
+    "file": "project_x_023.xlsx",
+    "severity_ok": true,
+    "expected_op": true,
+    "fixed": true,
+    "values_ok": true,
+    "rows_dropped": 0,
+    "attempts": 1,
+    "operations": [
+      {
+        "op": "quarantine_rows",
+        "column": null,
+        "new_name": null,
+        "date_format": null,
+        "header_row": null
+      }
+    ]
+  },
+  {
+    "file": "project_x_024.xlsx",
+    "severity_ok": true,
+    "expected_op": true,
+    "fixed": true,
+    "values_ok": true,
+    "rows_dropped": 0,
+    "attempts": 1,
+    "operations": [
+      {
+        "op": "quarantine_rows",
+        "column": null,
+        "new_name": null,
+        "date_format": null,
+        "header_row": null
+      }
+    ]
+  }
+]

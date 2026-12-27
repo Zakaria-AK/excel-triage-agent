@@ -1,0 +1,12 @@
+# allowlist: secrets, uploads and the venv never reach the build
+*
+!requirements.txt
+!contracts/
+!data/
+data/*
+!data/clean/
+!scripts/
+scripts/*
+!scripts/serve.py
+!src/
+**/__pycache__/
